@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9214
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gardenhorticulturalsitescheduling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9214")
+  (:iri-base "https://itonami.cloud/ns/garden-horticultural-site-scheduling#")
+
+  (class :garden-horticultural-site-scheduling/GardenSite
+    (:extends [:kotoba/Resource])
+    (:implements [:garden-horticultural-site-scheduling/DomainGovernedArtifact])
+    (:primary-key :garden-horticultural-site-scheduling/siteId)
+    (:required [:garden-horticultural-site-scheduling/siteId :garden-horticultural-site-scheduling/siteName :garden-horticultural-site-scheduling/areaSquareMeters :garden-horticultural-site-scheduling/soilType :garden-horticultural-site-scheduling/climateZone :garden-horticultural-site-scheduling/lastInspection :garden-horticultural-site-scheduling/isActive])
+    (:invariant "Every actor invocation must traverse at least one pipeline stage before reaching :commit or :hold.")
+    (:meaning "Primary state-graph actor orchestrating the intake-advise-govern-decide-commit pipeline for garden site scheduling and logistics coordinatio"))
+
+  (class :garden-horticultural-site-scheduling/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:garden-horticultural-site-scheduling/DomainGovernedArtifact])
+    (:primary-key :garden-horticultural-site-scheduling/crewId)
+    (:required [:garden-horticultural-site-scheduling/crewId :garden-horticultural-site-scheduling/crewName :garden-horticultural-site-scheduling/iscoCode :garden-horticultural-site-scheduling/certificationLevel :garden-horticultural-site-scheduling/safetyTrainingDate :garden-horticultural-site-scheduling/isAvailable :garden-horticultural-site-scheduling/siteId])
+    (:invariant "The advisor must produce a recommendation before the governor stage is entered.")
+    (:meaning "Advisory component that evaluates crew availability, task feasibility, and supply readiness before governance review."))
+
+  (class :garden-horticultural-site-scheduling/WorkTask
+    (:extends [:kotoba/Resource])
+    (:implements [:garden-horticultural-site-scheduling/DomainGovernedArtifact])
+    (:primary-key :garden-horticultural-site-scheduling/taskId)
+    (:required [:garden-horticultural-site-scheduling/taskId :garden-horticultural-site-scheduling/taskDescription :garden-horticultural-site-scheduling/estimatedHours :garden-horticultural-site-scheduling/priorityLevel :garden-horticultural-site-scheduling/scheduledStart :garden-horticultural-site-scheduling/scheduledEnd :garden-horticultural-site-scheduling/isCompleted :garden-horticultural-site-scheduling/siteId :garden-horticultural-site-scheduling/decisionId])
+    (:invariant "No decision may bypass the governor; escalation requires human-in-the-loop interrupt confirmation.")
+    (:meaning "Independent governance gate that approves, rejects, escalates, or holds decisions based on safety, compliance, and operational constraints."))
+
+  (class :garden-horticultural-site-scheduling/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:garden-horticultural-site-scheduling/DomainGovernedArtifact])
+    (:primary-key :garden-horticultural-site-scheduling/orderId)
+    (:required [:garden-horticultural-site-scheduling/orderId :garden-horticultural-site-scheduling/itemDescription :garden-horticultural-site-scheduling/quantity :garden-horticultural-site-scheduling/unitCost :garden-horticultural-site-scheduling/orderDate :garden-horticultural-site-scheduling/expectedDelivery :garden-horticultural-site-scheduling/isFulfilled :garden-horticultural-site-scheduling/taskId])
+    (:invariant "Entries are append-only and checksum-verified; no entry may be modified after recording.")
+    (:meaning "Immutable append-only ledger recording all state transitions across the actor pipeline for traceability and compliance."))
+
+  (class :garden-horticultural-site-scheduling/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:garden-horticultural-site-scheduling/DomainGovernedArtifact])
+    (:primary-key :garden-horticultural-site-scheduling/decisionId)
+    (:required [:garden-horticultural-site-scheduling/decisionId :garden-horticultural-site-scheduling/decisionType :garden-horticultural-site-scheduling/rationale :garden-horticultural-site-scheduling/decidedAt :garden-horticultural-site-scheduling/requiresApproval :garden-horticultural-site-scheduling/escalationLevel :garden-horticultural-site-scheduling/entryId])
+    (:invariant "A supply order must be linked to at least one work task before fulfillment can be confirmed.")
+    (:meaning "Logistics coordination component managing supply orders, fulfillment tracking, and material availability for garden sites."))
+
+  (class :garden-horticultural-site-scheduling/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:garden-horticultural-site-scheduling/DomainGovernedArtifact])
+    (:primary-key :garden-horticultural-site-scheduling/entryId)
+    (:required [:garden-horticultural-site-scheduling/entryId :garden-horticultural-site-scheduling/pipelineStage :garden-horticultural-site-scheduling/actorId :garden-horticultural-site-scheduling/recordedAt :garden-horticultural-site-scheduling/isImmutable :garden-horticultural-site-scheduling/checksum])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing state transitions in the governor-gated actor pipeline."))
+
+  (relation :garden-horticultural-site-scheduling/siteAssignedCrew
+    (:from :garden-horticultural-site-scheduling/GardenSite)
+    (:to :garden-horticultural-site-scheduling/CrewMember)
+    (:foreign-key :garden-horticultural-site-scheduling/siteId))
+
+  (relation :garden-horticultural-site-scheduling/siteContainsTask
+    (:from :garden-horticultural-site-scheduling/GardenSite)
+    (:to :garden-horticultural-site-scheduling/WorkTask)
+    (:foreign-key :garden-horticultural-site-scheduling/siteId))
+
+  (relation :garden-horticultural-site-scheduling/taskRequiresSupply
+    (:from :garden-horticultural-site-scheduling/WorkTask)
+    (:to :garden-horticultural-site-scheduling/SupplyOrder)
+    (:foreign-key :garden-horticultural-site-scheduling/taskId))
+
+  (relation :garden-horticultural-site-scheduling/governorReviewsDecision
+    (:from :garden-horticultural-site-scheduling/GovernorDecision)
+    (:to :garden-horticultural-site-scheduling/WorkTask)
+    (:foreign-key :garden-horticultural-site-scheduling/decisionId))
+
+  (relation :garden-horticultural-site-scheduling/ledgerRecordsDecision
+    (:from :garden-horticultural-site-scheduling/AuditLedgerEntry)
+    (:to :garden-horticultural-site-scheduling/GovernorDecision)
+    (:foreign-key :garden-horticultural-site-scheduling/entryId))
+
+  (action :garden-horticultural-site-scheduling/assign-crew-to-site
+    (:target :garden-horticultural-site-scheduling/GardenSite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a qualified crew member to a garden site for scheduled operations."))
+
+  (action :garden-horticultural-site-scheduling/schedule-work-task
+    (:target :garden-horticultural-site-scheduling/WorkTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and schedule a new horticultural work task within a garden site."))
+
+  (action :garden-horticultural-site-scheduling/place-supply-order
+    (:target :garden-horticultural-site-scheduling/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a supply coordination order for materials needed at a garden site."))
+
+  (action :garden-horticultural-site-scheduling/submit-governor-decision
+    (:target :garden-horticultural-site-scheduling/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governance decision from the GardenHorticulturalGovernor for a task or operation."))
+
+  (action :garden-horticultural-site-scheduling/append-audit-entry
+    (:target :garden-horticultural-site-scheduling/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit ledger entry recording a pipeline state transition."))
+
+)

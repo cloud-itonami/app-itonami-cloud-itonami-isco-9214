@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewMember } from './CrewMember.js';
-import type { WorkTask } from './WorkTask.js';
+import type { Isco9214SchemeEntry } from './Isco9214SchemeEntry.js';
+import type { Isco9214CrosswalkEdge } from './Isco9214CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GardenSite {
+export namespace Isco9214ConceptNode {
   export type PropertyKeys =
-    | 'areaSquareMeters'
-    | 'climateZone'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspection'
-    | 'siteId'
-    | 'siteName'
-    | 'soilType'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly crewMembers: CrewMember.ObjectSet;
-    readonly tasks: WorkTask.ObjectSet;
+    readonly crosswalkEdges: Isco9214CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9214SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaSquareMeters'
+     *   display name: 'CanonicalLabel'
      */
-    readonly areaSquareMeters: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClimateZone'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly climateZone: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +91,33 @@ export namespace GardenSite {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly siteId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoilType'
+     *   display name: 'SchemeEntryId'
      */
-    readonly soilType: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace GardenSite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GardenSite, GardenSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9214ConceptNode, Isco9214ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GardenSite.Props = keyof GardenSite.Props,
-  > = $Osdk.Instance<GardenSite, OPTIONS, K>;
+    K extends keyof Isco9214ConceptNode.Props = keyof Isco9214ConceptNode.Props,
+  > = $Osdk.Instance<Isco9214ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GardenSite.Props = keyof GardenSite.Props,
+    K extends keyof Isco9214ConceptNode.Props = keyof Isco9214ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GardenSite extends $ObjectTypeDefinition {
+export interface Isco9214ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GardenSite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isco9214ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GardenSite.ObjectSet;
-    props: GardenSite.Props;
-    linksType: GardenSite.Links;
-    strictProps: GardenSite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'GardenSite';
-    description: 'A physical horticultural or garden site managed under the scheduling and logistics coordination practice.';
-    displayName: 'Garden Site';
+    objectSet: Isco9214ConceptNode.ObjectSet;
+    props: Isco9214ConceptNode.Props;
+    linksType: Isco9214ConceptNode.Links;
+    strictProps: Isco9214ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco9214ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-9214 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +169,43 @@ export interface GardenSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<CrewMember, true>;
-      tasks: $ObjectMetadata.Link<WorkTask, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco9214CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco9214SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaSquareMeters'
+       *   display name: 'CanonicalLabel'
        */
-      areaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClimateZone'
+       *   display name: 'CanonicalTargetId'
        */
-      climateZone: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +233,33 @@ export interface GardenSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'HierarchyDepth'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'ParentConceptCode'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoilType'
+       *   display name: 'SchemeEntryId'
        */
-      soilType: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface GardenSite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GardenSite';
+    rid: 'ri.Isco9214ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GardenSite = {
+export const Isco9214ConceptNode = {
   type: 'object',
-  apiName: 'GardenSite',
+  apiName: 'Isco9214ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GardenSite',
+    rid: 'ri.Isco9214ConceptNode',
   },
-} satisfies GardenSite & { internalDoNotUseMetadata: { rid: string } } as GardenSite;
+} satisfies Isco9214ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco9214ConceptNode;

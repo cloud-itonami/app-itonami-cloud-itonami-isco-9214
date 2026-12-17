@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-9214" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-921-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.gardenhorticulturalsitescheduling" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco9214" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco9214" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Garden & Horticultural Site Scheduling Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 9214 garden and horticultural labourer site scheduling, crew management, supply coordination, and governor-gated decision governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/garden-horticultural-site-scheduling-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-9214 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-9214: cloud-itonami-isco-9214" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco9214ToRepositoryAnchor",
+    "fromObject": "Isco9214SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco9214ToCanonicalParent",
+    "fromObject": "Isco9214SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-9214-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "GardenSite": "siteId",
-  "CrewMember": "crewId",
-  "WorkTask": "taskId",
-  "SupplyOrder": "orderId",
-  "GovernorDecision": "decisionId",
-  "AuditLedgerEntry": "entryId"
+  "Isco9214SchemeEntry": "schemeEntryId",
+  "Isco9214ConceptNode": "conceptNodeId",
+  "Isco9214CrosswalkEdge": "crosswalkEdgeId",
+  "Isco9214Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "assign-crew-to-site": {
-    "objectType": "GardenSite",
-    "primaryKey": "siteId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco9214SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-work-task": {
-    "objectType": "WorkTask",
-    "primaryKey": "taskId"
+  "register-concept-node": {
+    "objectType": "Isco9214ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "place-supply-order": {
-    "objectType": "SupplyOrder",
-    "primaryKey": "orderId"
-  },
-  "submit-governor-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
-  },
-  "append-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco9214CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
